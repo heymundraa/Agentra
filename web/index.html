@@ -198,6 +198,20 @@ npm run tauri dev</code></pre>
       </section>
     </main>
 
+    <dialog id="download-help" class="download-help">
+      <form method="dialog" class="download-help-card">
+        <button class="download-help-close" value="cancel" aria-label="Close download instructions">×</button>
+        <p class="download-help-kicker">Before you install</p>
+        <h2 id="download-help-title">One quick security step</h2>
+        <p id="download-help-copy"></p>
+        <ol id="download-help-steps"></ol>
+        <div class="download-help-actions">
+          <button class="btn btn-white" value="cancel">Cancel</button>
+          <a id="download-help-continue" class="btn btn-coral" href="">Continue to download</a>
+        </div>
+      </form>
+    </dialog>
+
     <footer class="foot">
       <span><span class="logo-dot" aria-hidden="true"></span>Agentra</span>
       <span>Made with Tauri. <a href="https://github.com/heymundraa/Agentra">Source on GitHub</a></span>

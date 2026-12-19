@@ -122,6 +122,46 @@ if (/Windows/.test(navigator.userAgent)) {
   });
 }
 
+// Explain the unsigned-app warning before sending visitors to the installer.
+const downloadHelp = document.getElementById("download-help") as HTMLDialogElement;
+const downloadHelpTitle = document.getElementById("download-help-title")!;
+const downloadHelpCopy = document.getElementById("download-help-copy")!;
+const downloadHelpSteps = document.getElementById("download-help-steps")!;
+const downloadHelpContinue = document.getElementById("download-help-continue") as HTMLAnchorElement;
+
+document.querySelectorAll<HTMLAnchorElement>("[data-downloads] a[data-os]").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    const isMac = link.dataset.os === "mac";
+    downloadHelpTitle.textContent = isMac ? "macOS may ask you to allow Agentra" : "Windows may ask you to allow Agentra";
+    downloadHelpCopy.textContent = isMac
+      ? "Agentra is an unsigned open-source app, so macOS may show a malware verification warning the first time you open it."
+      : "Agentra is an unsigned open-source app, so Windows SmartScreen may show a warning the first time you open it.";
+    downloadHelpSteps.replaceChildren(
+      ...(
+        isMac
+          ? [
+              "Open Agentra once, then close the warning.",
+              "Go to System Settings → Privacy & Security.",
+              "Click Open Anyway next to Agentra, then choose Open.",
+            ]
+          : [
+              "If SmartScreen appears, click More info.",
+              "Click Run anyway.",
+              "Windows may ask for confirmation once during installation.",
+            ]
+      ).map((step) => {
+        const item = document.createElement("li");
+        item.textContent = step;
+        return item;
+      }),
+    );
+    downloadHelpContinue.href = link.href;
+    if (typeof downloadHelp.showModal === "function") downloadHelp.showModal();
+    else window.location.href = link.href;
+  });
+});
+
 // ---- The agent in the terminal is always thinking --------------------------
 const thinking = [...document.querySelectorAll<HTMLElement>("[data-thinking]")];
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {

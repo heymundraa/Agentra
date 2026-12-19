@@ -83,6 +83,32 @@ p { margin: 0; }
 .btn-white { background: var(--white); }
 .downloads { display: flex; flex-wrap: wrap; gap: 14px; width: fit-content; }
 
+.download-help {
+  width: min(520px, calc(100% - 32px));
+  padding: 0;
+  border: var(--line);
+  border-radius: 24px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.download-help::backdrop { background: rgba(27, 21, 48, 0.48); backdrop-filter: blur(4px); }
+.download-help-card { position: relative; display: grid; gap: 16px; padding: 32px; }
+.download-help-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+  font: 700 1.8rem/1 var(--sans);
+  cursor: pointer;
+}
+.download-help-kicker { color: var(--coral); font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
+.download-help h2 { font-size: clamp(1.8rem, 5vw, 2.6rem); }
+.download-help ol { display: grid; gap: 8px; margin: 0; padding-left: 1.5rem; }
+.download-help-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+
 /* ---- 1. Hero desk ------------------------------------------------------------ */
 .desk {
   position: relative;
